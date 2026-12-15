@@ -1,4 +1,4 @@
----
+ ---
 title: "PS 530 Final Project: Replication and Extension"
 author: "PS 530 Final Project"
 date: "Fall 2026"
@@ -11,22 +11,22 @@ output:
 
 1.	Introduce the paper / chapter and it's substantive contribution. For example, "In `The Two-Path Theory of Social Context' Wong et al [-@wongbowers2026maps] propose that how people see their social contexts is important to their political attitudes above and beyond the objective characteristics of where they live." (1 paragraph)
 
-###In “From Barriers to Abuse: Border Hardening and Torture”, Pauselli and Simmons argue that strict border control imposed by the state itself results in allowing the agency in the field to do anything to keep entry restricted, which sometimes leads to human rights violations.  The hardened border policy by the state is mainly for two reasons: to ensure the people of the constituency are assured that they are safe, and that the government is taking security seriously. Along with these, strong statements from leaders against immigration confirm the BIO to be strict in its duty. The authors connect it with securitization theory, where the state securitized immigrants, but the audience was not only the population but also border officials. Their finding was that when the state starts building a border wall or fence, allegations that its border and immigration officials (BIOs) torture people go up the following year. The officials take the wall as a signal that the state wants border security nearly at any cost.
+###In “From Barriers to Abuse: Border Hardening and Torture”, Pauselli and Simmons argue that strict border control imposed by the state itself results in allowing the agency in the field to do anything to keep entry restricted, which sometimes leads to human rights violations.  The hardened border policy by the state is mainly for two reasons: to ensure the people of the constituency are assured that they are safe, and that the government is taking security seriously. Along with these, strong statements from leaders against immigration signals the BIO to be strict in its duty. The authors connect it with securitization theory, where the state securitized immigrants, but the audience was not only the population but also border officials. Their finding was that when the state starts building a border wall or fence, allegations that its border and immigration officials (BIOs) torture people go up the following year. The officials take the wall as a signal that the state wants border security nearly at any cost.
 
 
 
 2.	What is the part of the paper that you want to reproduce? For example, "I plan to reproduce the effect of perceptions of ethnic heterogeneity on taxation beliefs as presented by the authors in Table 2, column 1." (1 paragraph) For the rest of this template, I assume you will be focusing on this part only.
 
-###I plan to reproduce the effect of wall construction on allegations of torture by border and immigration officials, as the authors present it in Table 2, column 1. They regress a country-year's BIO torture score (0 to 5) on an indicator for the year after a wall project began, with country and year fixed effects and standard errors clustered by country. They report a coefficient of 0.13 (SE 0.05) on 3,828 country-years. I chose this column because it isolates the paper's central claim (H2) without the rhetoric interactions, imputed controls, or instrument that complicate the other columns.
+###I plan to reproduce the effect of wall construction on allegations of torture by border and immigration officials. The authors regress a country-year's BIO torture score (0 to 5) on an indicator for the year after a wall project began, with country and year fixed effects and standard errors clustered by country. They report a coefficient of 0.13 (SE 0.05) on 3,828 country-years. I chose this column because it isolates the paper's central claim (H2) without the rhetoric interactions, imputed controls, or instrument that complicate the other columns.
 
 
 3.	Explain the authors' research design with particular attention to why the authors think their design (how they collected data, how they made choices about what to observe or to sample or to intervene) helps them address relevant alternative explanations or rival explanations or rival theories. What comparison are the authors making? What makes this comparison informative? Remember, research design is not a statistical model. If the author just lists independent variables and dependent variables and describes the data that they are using then the design is implicit. Other papers will be more explicit: "We have a sample from a population." or "We randomly assigned treatment." or "We measured key variables before and after an intervention." (1 page)
 
 ###The paper uses observational panel data, two-way fixed effects OLS, staggered difference-in-differences, IV, and text analysis to test their hypothesis. They did an analysis of 152 countries over the period of 1995-2020 using torture data, and 2006-2023 using Frontex releases. The "treatment" is the year a state starts a wall construction project. States start walls at different times, and many never do.
-###The core comparison sets each country against itself, adjusted for what happened elsewhere in the same year. For a given state, the authors compare its torture score for border and immigration officials (BIOs), on a 0 to 5 scale, in the year after a wall project begins with its score in other years. They then net out the change that other countries experienced in those same years. Their theory says walls signal threat and empowerment to BIOs specifically, so a within-country comparison matches the question the theory asks. A comparison of walled and unwalled states would mix the wall with everything else that differs between those states. 
-###The authors argue that torture by BIOs follows a different logic from torture by other state agents. A design that compares each state with itself over time asks whether torture by this agent shifted when this signal appeared, which is the question their theory poses. A cross-sectional comparison of walled and unwalled states could not answer that, because states that build walls differ in many ways that also predict torture.
-###The authors address each rival explanation separately. The first rival says repressive states both build walls and torture more. The authors respond with Table 1, which shows that BIO torture does not track general torture or torture by police, prisons, the military, or intelligence agents, and with Table 2, which adds measures of regime type, leader ideology, and general torture. A placebo test then shows that walls do not predict torture by other state agents. The second rival says Amnesty scrutinizes walling states more closely, so allegations rise because the data generating process changes, not because behavior changes. The authors include WALL REPORTING, a count of how often Amnesty's reports use the words "wall," "barrier," or "fence," to capture that scrutiny. The third rival says walls arrive with more personnel or broader border controls. The authors test whether investments in border crossing infrastructure and restrictive visa policies predict BIO torture, and they find that neither does. They also report that, in the US, wall construction does not track border patrol surges. The fourth rival says migration or refugee pressure drives both walls and abuse, so the authors add measures of migrants and refugees. The fifth rival says leaders' words, not walls, change officials' behavior. The authors add anxious and angry rhetoric from UN speeches and interact it with walls. The sixth rival says walls respond to pre-existing trends or to unobserved conditions. The authors answer with an event study whose pre-wall coefficients sit near zero, and with an instrumental variable (infrastructure investment) to address the timing of wall construction. The seventh rival concerns the mechanism. The authors need evidence that officials' attention shifts toward threat, so they analyze Frontex press releases and find more security language and less human rights language when releases mention walled countries.
-###The authors do not control when states build walls, and they concede that states may build in response to security or migration crises. The design therefore stands on parallel trends and, for the IV, on an exclusion restriction that infrastructure spending affects torture only through walls. The treatment variable is a start indicator lagged one year, so the comparison years mix pre-wall years with years long after construction. Since the authors find the effect fades by about year five, those later years may dilute the contrast. The outcome also depends on what Amnesty reports and how coders score it, so the design observes allegations, not torture. 
+The core comparison sets each country against itself, adjusted for what happened elsewhere in the same year. For a given state, the authors compare its torture score for border and immigration officials (BIOs), on a 0 to 5 scale, in the year after a wall project begins with its score in other years. They then net out the change that other countries experienced in those same years. Their theory says walls signal threat and empowerment to BIOs specifically, so a within-country comparison matches the question the theory asks. A comparison of walled and unwalled states would mix the wall with everything else that differs between those states. 
+The authors also consider whether BIO torture is simply part of a country's general pattern of state repression. This is an important rival explanation because countries that use torture against citizens or other groups may also be more likely to abuse migrants at their borders. To address this possibility, they compare BIO-specific torture with broader measures of state torture and human-rights conditions, including measures from V-Dem, CIRI, and Fariss. They also examine whether factors such as democracy, leader ideology, conflict, population, economic conditions, migration, refugee flows, and border infrastructure could help explain the relationship. These comparisons allow the authors to investigate whether the relationship between walls and abuse is specific to border officials rather than simply reflecting a country's overall level of repression.
+The authors address each rival explanation separately. The first rival says repressive states both build walls and torture more. The authors respond with Table 1, which shows that BIO torture does not track general torture or torture by police, prisons, the military, or intelligence agents, and with Table 2, which adds measures of regime type, leader ideology, and general torture. A placebo test then shows that walls do not predict torture by other state agents. The second rival says Amnesty scrutinizes walling states more closely, so allegations rise because the data generating process changes, not because behavior changes. The authors include WALL REPORTING, a count of how often Amnesty's reports use the words "wall," "barrier," or "fence," to capture that scrutiny. The third rival says walls arrive with more personnel or broader border controls. The authors test whether investments in border crossing infrastructure and restrictive visa policies predict BIO torture, and they find that neither does. They also report that, in the US, wall construction does not track border patrol surges. The fourth rival says migration or refugee pressure drives both walls and abuse, so the authors add measures of migrants and refugees. The fifth rival says leaders' words, not walls, change officials' behavior. The authors add anxious and angry rhetoric from UN speeches and interact it with walls. The sixth rival says walls respond to pre-existing trends or to unobserved conditions. The authors answer with an event study whose pre-wall coefficients sit near zero, and with an instrumental variable (infrastructure investment) to address the timing of wall construction. The seventh rival concerns the mechanism. The authors need evidence that officials' attention shifts toward threat, so they analyze Frontex press releases and find more security language and less human rights language when releases mention walled countries.
+The authors do not control when states build walls, and they concede that states may build in response to security or migration crises. The design therefore stands on parallel trends and, for the IV, on an exclusion restriction that infrastructure spending affects torture only through walls. The treatment variable is a start indicator lagged one year, so the comparison years mix pre-wall years with years long after construction. Since the authors find the effect fades by about year five, those later years may dilute the contrast. The outcome also depends on what Amnesty reports and how coders score it, so the design observes allegations, not torture. 
 
 
 
@@ -50,7 +50,51 @@ The standard errors clustered by country also imply a particular view of uncerta
 
 
 6.	Describe the data used in the study. What is the sample size? What is the unit of observation and unit of analysis? What are the key variables (the outcome, the main explanatory variable(s), any potential confounders or mediators or moderators)? Are there any patterns of missingness? Include a table or figure that helps the reader understand the data. (1 page)
-###The unit of analysis is the country-year. The published model in Table 2, column 1 includes 3,828 observations. The main explanatory variable indicates the period after a wall project begins. The article’s main panel contains 152 countries with international land borders and covers 1995 through 2020. The unit of observation is a country in a particular year, and the analysis also uses that country-year as its unit of analysis. The main outcome, BIO torture intensity, comes from Amnesty International annual human-rights reports coded under the ITT framework. The scale runs from zero to five. The key explanatory variable records the start of a border-wall project. The authors also use measures of general torture and human-rights conditions, political institutions, leader ideology, conflict, population, economic conditions, migration, and refugee flows in different specifications.
+###The unit of analysis is the country-year. The published model in Table 2, column 1 includes 3,828 observations. The main explanatory variable indicates the period after a wall project begins. The article’s main panel contains 152 countries with international land borders and covers 1995 through 2020. The unit of observation is a country in a particular year, and the analysis also uses that country-year as its unit of analysis. The main outcome, BIO torture intensity, comes from Amnesty International annual human-rights reports coded under the ITT framework. The scale runs from zero to five. The key explanatory variable records the start of a border-wall project. The authors also use measures of general torture and human-rights conditions, political institutions, leader ideology, conflict, population, economic conditions, migration, and refugee flows in different specifications. 
+```{r}
+install.packages("gt", dependencies = TRUE)
+library(gt)
+library(tibble)
+
+data_table <- tribble(
+  ~Component, ~Description, ~`Role in the study`,
+  "Sample", "152 countries with international land borders, 1995–2020", "Main panel",
+  "Main model sample", "3,828 country-year observations", "Table 2, Column 1",
+  "Unit of observation", "One country in one year", "Country-year",
+  "Unit of analysis", "Country-year", "Country-year",
+  "BIO torture intensity (amelia_fit)", "Amnesty/ITT measure, ranging from 0 to 5", "Main outcome",
+  "Wall construction (wall_const)", "Indicates the period after a wall project begins", "Main explanatory variable",
+  "Border infrastructure (structure_tot)", "Measure of border infrastructure", "Additional explanatory variable",
+  "General torture and human-rights measures", "Measures of broader state repression and human-rights conditions", "Alternative explanations",
+  "Democracy, ideology, conflict, population, economic conditions, migration, refugees", "Country-year characteristics", "Potential confounders",
+  "Border-related political rhetoric", "Anxious or angry language by political leaders", "Moderator",
+  "Frontex topic proportions", "Relative attention to security and human rights", "Separate evidence about the proposed mechanism"
+)
+
+table1 <- data_table |>
+  gt() |>
+  tab_header(
+    title = md("**Table 1. Data Structure and Key Variables**"),
+    subtitle = "Pauselli and Simmons (2026), *From Barriers to Abuse: Border Hardening and Torture*"
+  ) |>
+  cols_width(
+    Component ~ px(230),
+    Description ~ px(400),
+    `Role in the study` ~ px(230)
+  ) |>
+  tab_options(
+    table.font.size = px(13),
+    heading.title.font.size = px(17),
+    heading.subtitle.font.size = px(12),
+    data_row.padding = px(7),
+    table.width = pct(100)
+  ) |>
+  opt_row_striping()
+
+# Print the formatted table in the RStudio Viewer.
+table1
+```
+
 Some variables serve different theoretical roles. The wall measure is the main explanatory variable. General torture measures help assess whether BIO torture is distinct from broader state repression. Democracy, leader ideology, conflict, population, and economic conditions are possible confounders because they may be related to both wall construction and state behavior. Political rhetoric is used as a moderator in the H3 analysis: the authors ask whether the wall relationship is stronger when leaders use more anxious or angry border-related language. Frontex topic proportions provide a separate measure of organizational attention to security and human rights, which speaks to the proposed mechanism rather than directly measuring torture.
 
 Missing information matters because the number of observations changes across specifications and because the authors impute some missing values. Imputation can preserve observations, but it adds assumptions about how the missing values relate to observed information. A reader should know which variables were imputed, how much information was missing, and whether the results change under other reasonable approaches. In my own analysis, the four previously estimated models have 3,828, 3,744, 3,477, and 3,477 observations. These differences show that adding variables changes the set of country-years used. A clean comparison of model coefficients should therefore consider whether the sample changes at the same time as the specification.
@@ -60,7 +104,7 @@ Missing information matters because the number of observations changes across sp
 
 I distinguish the published benchmark from the four additional models in my own reanalysis. The published-target model below uses the original `amelia_fit` outcome scale with country and year fixed effects and standard errors clustered by country. The four reanalysis models use `log(amelia_fit + 1)` and add controls in stages. Because the outcome transformation and covariates differ, the four reanalysis coefficients should not automatically be described as an exact reproduction of the published coefficient.
 
-The code below estimates these models from the supplied country-year data so that the estimates can be checked rather than simply copied into the paper.
+The code below estimates these models from the supplied country-year data so that the estimates can be checked 
 
 ```{r setup, message=FALSE, warning=FALSE}
 required_packages <- c("tidyverse", "fixest", "modelsummary", "knitr")
@@ -1757,4 +1801,10 @@ extension_merged <- extension_merged %>%
 
 
 13.	Include references with appropriate in-text citations.
- 
+Pauselli, G., and B. A. Simmons. 2026. “From Barriers to Abuse: Border Hardening and Torture.” *International Organization* 80 (2): 324–358.
+
+U.S. Department of State. 2015. *Country Reports on Human Rights Practices for 2015*. Washington, DC: U.S. Department of State.
+
+U.S. Department of State. 2018. *Country Reports on Human Rights Practices for 2018*. Washington, DC: U.S. Department of State.
+
+U.S. Department of State. 2020. *Country Reports on Human Rights Practices for 2020*. Washington, DC: U.S. Department of State.
