@@ -1,0 +1,31 @@
+country,ccode,report_year,wall_lag,region,bio_allegation,bio_mistreatment,bio_physical_mistreatment,torture_evidence,mistreatment_evidence
+Haiti,41,2015,1,Americas,0,0,0,General law-enforcement torture allegations; no BIO attribution identified,No qualifying BIO-related mistreatment identified in preliminary review
+Canada,20,2015,0,Americas,0,0,0,No government torture allegation identified,No qualifying BIO-related mistreatment identified in preliminary review
+Kyrgyzstan,703,2015,1,Asia,0,0,0,Torture allegations concern police and other law-enforcement personnel,No qualifying BIO-related mistreatment identified in preliminary review
+Oman,698,2015,1,Asia,0,0,0,Immigration detention conditions and prisoner mistreatment reported; no BIO torture attribution identified,No qualifying BIO-related mistreatment identified in preliminary review
+Turkey,640,2015,1,Asia,0,0,0,Border shootings reported; migrant detention torture allegation not attributed to BIO,No qualifying BIO-related mistreatment identified under the current attribution rule
+India,750,2015,0,Asia,0,1,1,No qualifying BIO torture allegation identified,Border Security Force beating of a boy near the Bangladesh border
+Jordan,663,2015,0,Asia,0,0,0,Refugee entry restrictions and forced returns reported; no BIO torture attribution identified,No qualifying BIO-related mistreatment identified under the current coding rule
+Lebanon,660,2015,0,Asia,0,0,0,General security-force torture allegations; no BIO attribution identified,No qualifying BIO-related mistreatment identified in preliminary review
+Bulgaria,355,2015,1,Europe,0,1,1,Border-police abuse allegations did not establish qualifying torture under the narrow definition,"Allegations of border-police beatings, humiliation, and violent pushbacks"
+Lithuania,368,2015,0,Europe,0,0,0,No BIO-specific torture allegation identified,No qualifying BIO-related mistreatment identified in preliminary review
+Cameroon,471,2018,1,Africa,0,0,0,Security-force torture and refugee refoulement reported; no BIO torture attribution identified,No qualifying BIO-related mistreatment identified under the current coding rule
+Chad,483,2018,0,Africa,0,0,0,General security-force torture reported; no BIO torture attribution identified,No qualifying BIO-related mistreatment identified in preliminary review
+Kazakhstan,705,2018,1,Asia,0,0,0,Police and prison torture reported; no BIO torture attribution identified,No qualifying BIO-related mistreatment identified in preliminary review
+Bhutan,760,2018,0,Asia,0,0,0,No government torture allegation reported,No qualifying BIO-related mistreatment identified in preliminary review
+Croatia,344,2018,1,Europe,0,1,1,Border-police allegations did not establish qualifying torture under the narrow definition,NGO reports of border-police beatings and degrading treatment
+Norway,385,2018,1,Europe,0,0,0,No government torture allegation reported,No qualifying BIO-related mistreatment identified in preliminary review
+Liechtenstein,223,2018,0,Europe,0,0,0,No government torture allegation reported,No qualifying BIO-related mistreatment identified in preliminary review
+Montenegro,341,2018,0,Europe,0,0,0,Police torture reported; no border-police attribution identified,No qualifying BIO-related mistreatment identified under the current coding rule
+United States,2,2020,1,Americas,NA,NA,NA,Not covered by State Department foreign-country reports,Not covered by State Department foreign-country reports
+Venezuela,101,2020,0,Americas,0,0,0,Security-force torture reported; no BIO-specific attribution identified,No qualifying BIO-related mistreatment identified in preliminary review
+India,750,2020,1,Asia,0,0,0,Police torture and border-police detention reported; no BIO torture attribution identified,No qualifying BIO-related mistreatment identified under the current coding rule
+Iran,630,2020,1,Asia,0,0,0,Security-force and prison torture reported; no BIO-specific attribution identified,No qualifying BIO-related mistreatment identified in preliminary review
+Iraq,645,2020,1,Asia,0,0,0,Torture by police and security units reported; no border-enforcement attribution identified,No qualifying BIO-related mistreatment identified under the current coding rule
+Israel,666,2020,1,Asia,0,0,0,Interrogation-related torture allegations reported; no BIO-specific attribution identified,No qualifying BIO-related mistreatment identified in preliminary review
+Kazakhstan,705,2020,0,Asia,0,0,0,Police and prison torture reported; no border-security attribution identified,No qualifying BIO-related mistreatment identified in preliminary review
+Oman,698,2020,0,Asia,0,0,0,Detainee abuse allegations reported; no BIO-specific attribution identified,No qualifying BIO-related mistreatment identified under the current coding rule
+Turkmenistan,701,2020,0,Asia,0,0,0,Police and prison torture reported; no BIO-specific attribution identified,No qualifying BIO-related mistreatment identified in preliminary review
+Yemen,679,2020,0,Asia,0,0,0,Torture in several detention systems reported; no BIO-specific attribution identified,No qualifying BIO-related mistreatment identified under the current coding rule
+Estonia,366,2020,1,Europe,0,0,0,No significant human-rights abuses or torture allegations identified,No qualifying BIO-related mistreatment identified in preliminary review
+Bulgaria,355,2020,0,Europe,0,1,0,No qualifying BIO torture allegation identified,Allegations of verbal abuse while migrants were in border-police custody

@@ -1,0 +1,3 @@
+wall_status,torture_reviewed,torture_cases,torture_rate,broad_reviewed,mistreatment_cases,mistreatment_rate,physical_reviewed,physical_cases,physical_rate
+No wall,15,0,0,15,2,0.13333333333333333,15,1,0.06666666666666667
+Wall,14,0,0,14,2,0.14285714285714285,14,2,0.14285714285714285
