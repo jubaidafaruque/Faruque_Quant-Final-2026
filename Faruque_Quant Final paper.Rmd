@@ -48,13 +48,9 @@ library(stargazer)
 library(ggcorrplot)
 library(scales)
 library(remotes)
-
-library(tidyverse)
-library(fixest)
-library(tidyverse)
+if (length(to_install) > 0) library(to_install)
+library(knitr)
 library(readr)
-
-library(tidyverse)
 library(countrycode)
 
 
@@ -78,7 +74,7 @@ head(wall_year)
 # PACKAGE AND DATA LOADING
 pacman::p_load(stm, fixest, modelsummary, ggplot2)
 
-df <- readRDS('stm_master_df.rds')
+
 kResult <- readRDS('stm_kResult.rds')
 
 ```
@@ -239,11 +235,6 @@ knitr::kable(
   caption = "Table 2. Missingness in Variables Used in the Replication Models"
 )
 
-# Save the table
-readr::write_csv(
-  missingness_table,
-  "output_final_project/missingness_table.csv"
-)
 ```
 
 
@@ -259,13 +250,6 @@ I distinguish the published benchmark from the four additional models in my own 
 The code below estimates these models from the supplied country-year data so that the estimates can be checked 
 
 ```{r setup, message=FALSE, warning=FALSE}
-
-if (length(to_install) > 0) library(to_install)
-
-library(tidyverse)
-library(fixest)
-library(modelsummary)
-library(knitr)
 
 options(scipen = 999)
 set.seed(2026)

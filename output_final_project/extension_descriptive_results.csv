@@ -1,0 +1,7 @@
+outcome,group,observations_in_group,assessable,cases,rate,rate_percent
+BIO-specific torture allegation,Non-wall observations,15,15,0,0,0
+BIO-specific torture allegation,Wall observations,15,14,0,0,0
+Broader BIO-related mistreatment,Non-wall observations,15,15,2,0.13333333333333333,13.333333333333334
+Broader BIO-related mistreatment,Wall observations,15,14,2,0.14285714285714285,14.285714285714285
+Physical BIO-related mistreatment,Non-wall observations,15,15,1,0.06666666666666667,6.666666666666667
+Physical BIO-related mistreatment,Wall observations,15,14,2,0.14285714285714285,14.285714285714285
