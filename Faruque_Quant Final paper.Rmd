@@ -1,4 +1,4 @@
- ---
+---
 title: "PS 530 Final Project: Replication and Extension"
 author: "PS 530 Final Project"
 date: "Fall 2026"
@@ -9,20 +9,97 @@ output:
     number_sections: false
 ---
 
+###All packages and librARY
+
+```{r}
+
+library(tibble)
+library(dplyr)
+library(gt)
+library(knitr)
+
+library(gt)
+library(tibble)
+library(dplyr)
+library(knitr)
+
+required_packages <- c("tidyverse", "fixest", "modelsummary", "knitr")
+to_install <- required_packages[
+  !vapply(required_packages, requireNamespace, logical(1), quietly = TRUE)
+]
+
+library(tidyverse)
+library(fixest)
+library(modelsummary)
+library(did)
+library(haven)
+library(readxl)
+library(stm)
+library(broom)
+library(stringr)
+library(rvest)
+library(pdftools)
+library(janitor)
+library(countrycode)
+library(sensemakr)
+library(AER)
+library(ivDiag)
+library(stargazer)
+library(ggcorrplot)
+library(scales)
+library(remotes)
+
+library(tidyverse)
+library(fixest)
+library(tidyverse)
+library(readr)
+
+library(tidyverse)
+library(countrycode)
+
+
+#DATA loading
+
+# Load master dataset
+data_url <- "https://raw.githubusercontent.com/jubaidafaruque/Faruque_Quant-Final-2026/main/master_df.rds"
+df <- readRDS(url(data_url))
+
+
+# Load wall-year dataset
+walls_year_url <- "https://raw.githubusercontent.com/jubaidafaruque/Faruque_Quant-Final-2026/main/walls_year.rds"
+wall_year <- readRDS(url(walls_year_url))
+
+# Verify datasets
+stopifnot(exists("df"), exists("wall_year"))
+
+head(df)
+head(wall_year)
+
+# PACKAGE AND DATA LOADING
+pacman::p_load(stm, fixest, modelsummary, ggplot2)
+
+df <- readRDS('stm_master_df.rds')
+kResult <- readRDS('stm_kResult.rds')
+
+```
+
 1.	Introduce the paper / chapter and it's substantive contribution. For example, "In `The Two-Path Theory of Social Context' Wong et al [-@wongbowers2026maps] propose that how people see their social contexts is important to their political attitudes above and beyond the objective characteristics of where they live." (1 paragraph)
 
-###In “From Barriers to Abuse: Border Hardening and Torture”, Pauselli and Simmons argue that strict border control imposed by the state itself results in allowing the agency in the field to do anything to keep entry restricted, which sometimes leads to human rights violations.  The hardened border policy by the state is mainly for two reasons: to ensure the people of the constituency are assured that they are safe, and that the government is taking security seriously. Along with these, strong statements from leaders against immigration signals the BIO to be strict in its duty. The authors connect it with securitization theory, where the state securitized immigrants, but the audience was not only the population but also border officials. Their finding was that when the state starts building a border wall or fence, allegations that its border and immigration officials (BIOs) torture people go up the following year. The officials take the wall as a signal that the state wants border security nearly at any cost.
+
+In “From Barriers to Abuse: Border Hardening and Torture”, Pauselli and Simmons argue that strict border control imposed by the state itself results in allowing the agency in the field to do anything to keep entry restricted, which sometimes leads to human rights violations.  The hardened border policy by the state is mainly for two reasons: to ensure the people of the constituency are assured that they are safe, and that the government is taking security seriously. Along with these, strong statements from leaders against immigration signals the BIO to be strict in its duty. The authors connect it with securitization theory, where the state securitized immigrants, but the audience was not only the population but also border officials. Their finding was that when the state starts building a border wall or fence, allegations that its border and immigration officials (BIOs) torture people go up the following year. The officials take the wall as a signal that the state wants border security nearly at any cost.
 
 
 
 2.	What is the part of the paper that you want to reproduce? For example, "I plan to reproduce the effect of perceptions of ethnic heterogeneity on taxation beliefs as presented by the authors in Table 2, column 1." (1 paragraph) For the rest of this template, I assume you will be focusing on this part only.
 
-###I plan to reproduce the effect of wall construction on allegations of torture by border and immigration officials. The authors regress a country-year's BIO torture score (0 to 5) on an indicator for the year after a wall project began, with country and year fixed effects and standard errors clustered by country. They report a coefficient of 0.13 (SE 0.05) on 3,828 country-years. I chose this column because it isolates the paper's central claim (H2) without the rhetoric interactions, imputed controls, or instrument that complicate the other columns.
+
+I plan to reproduce the effect of wall construction on allegations of torture by border and immigration officials. The authors regress a country-year's BIO torture score (0 to 5) on an indicator for the year after a wall project began, with country and year fixed effects and standard errors clustered by country. They report a coefficient of 0.13 (SE 0.05) on 3,828 country-years. I chose this column because it isolates the paper's central claim (H2) without the rhetoric interactions, imputed controls, or instrument that complicate the other columns.
 
 
 3.	Explain the authors' research design with particular attention to why the authors think their design (how they collected data, how they made choices about what to observe or to sample or to intervene) helps them address relevant alternative explanations or rival explanations or rival theories. What comparison are the authors making? What makes this comparison informative? Remember, research design is not a statistical model. If the author just lists independent variables and dependent variables and describes the data that they are using then the design is implicit. Other papers will be more explicit: "We have a sample from a population." or "We randomly assigned treatment." or "We measured key variables before and after an intervention." (1 page)
 
-###The paper uses observational panel data, two-way fixed effects OLS, staggered difference-in-differences, IV, and text analysis to test their hypothesis. They did an analysis of 152 countries over the period of 1995-2020 using torture data, and 2006-2023 using Frontex releases. The "treatment" is the year a state starts a wall construction project. States start walls at different times, and many never do.
+
+The paper uses observational panel data, two-way fixed effects OLS, staggered difference-in-differences, IV, and text analysis to test their hypothesis. They did an analysis of 152 countries over the period of 1995-2020 using torture data, and 2006-2023 using Frontex releases. The "treatment" is the year a state starts a wall construction project. States start walls at different times, and many never do.
 The core comparison sets each country against itself, adjusted for what happened elsewhere in the same year. For a given state, the authors compare its torture score for border and immigration officials (BIOs), on a 0 to 5 scale, in the year after a wall project begins with its score in other years. They then net out the change that other countries experienced in those same years. Their theory says walls signal threat and empowerment to BIOs specifically, so a within-country comparison matches the question the theory asks. A comparison of walled and unwalled states would mix the wall with everything else that differs between those states. 
 The authors also consider whether BIO torture is simply part of a country's general pattern of state repression. This is an important rival explanation because countries that use torture against citizens or other groups may also be more likely to abuse migrants at their borders. To address this possibility, they compare BIO-specific torture with broader measures of state torture and human-rights conditions, including measures from V-Dem, CIRI, and Fariss. They also examine whether factors such as democracy, leader ideology, conflict, population, economic conditions, migration, refugee flows, and border infrastructure could help explain the relationship. These comparisons allow the authors to investigate whether the relationship between walls and abuse is specific to border officials rather than simply reflecting a country's overall level of repression.
 The authors address each rival explanation separately. The first rival says repressive states both build walls and torture more. The authors respond with Table 1, which shows that BIO torture does not track general torture or torture by police, prisons, the military, or intelligence agents, and with Table 2, which adds measures of regime type, leader ideology, and general torture. A placebo test then shows that walls do not predict torture by other state agents. The second rival says Amnesty scrutinizes walling states more closely, so allegations rise because the data generating process changes, not because behavior changes. The authors include WALL REPORTING, a count of how often Amnesty's reports use the words "wall," "barrier," or "fence," to capture that scrutiny. The third rival says walls arrive with more personnel or broader border controls. The authors test whether investments in border crossing infrastructure and restrictive visa policies predict BIO torture, and they find that neither does. They also report that, in the US, wall construction does not track border patrol surges. The fourth rival says migration or refugee pressure drives both walls and abuse, so the authors add measures of migrants and refugees. The fifth rival says leaders' words, not walls, change officials' behavior. The authors add anxious and angry rhetoric from UN speeches and interact it with walls. The sixth rival says walls respond to pre-existing trends or to unobserved conditions. The authors answer with an event study whose pre-wall coefficients sit near zero, and with an instrumental variable (infrastructure investment) to address the timing of wall construction. The seventh rival concerns the mechanism. The authors need evidence that officials' attention shifts toward threat, so they analyze Frontex press releases and find more security language and less human rights language when releases mention walled countries.
@@ -31,7 +108,8 @@ The authors do not control when states build walls, and they concede that states
 
 
 4.	Explain what the authors did to produce that result and why the authors might have made those choices. What model did they fit (if any)? What comparisons did they make? What did they adjust for and why? For example, "The authors calculated the difference in median outcomes between the two groups and used a permutation test to assess whether this difference could arise by chance. They chose the median rather than the mean because the outcome was highly skewed." Or, "The authors used OLS regression with robust standard errors clustered by state. They controlled for age, income, and education because prior research suggests these variables are related to both the treatment and outcome. They used clustered standard errors because individuals within the same state are likely to be more similar to each other than to individuals in other states." (1-2 pages)
-###The main model can be written as: Y_it = α_i + γ_t + β Wall_it + ε_it. In simple terms, the model looks at the relationship between wall construction and BIO torture while accounting for country differences and changes over time. Y_it is the BIO torture score for a country in a given year. Wall_it is the wall-construction indicator. The country and year fixed effects account for differences across countries and years. The authors cluster standard errors by country because observations from the same country may be related to each other over time.
+
+The main model can be written as: Y_it = α_i + γ_t + β Wall_it + ε_it. In simple terms, the model looks at the relationship between wall construction and BIO torture while accounting for country differences and changes over time. Y_it is the BIO torture score for a country in a given year. Wall_it is the wall-construction indicator. The country and year fixed effects account for differences across countries and years. The authors cluster standard errors by country because observations from the same country may be related to each other over time.
 
 The authors report several specifications rather than relying on a single model. The controls are not automatically a solution to confounding. Their usefulness depends on whether they capture relevant common causes and whether they are measured appropriately. Adding many variables can also reduce the number of usable country-years when information is missing. The model therefore represents a particular adjusted comparison, not a comparison that is free of assumptions.
 
@@ -42,21 +120,30 @@ The instrumental-variable analysis addresses another concern: countries may buil
 Finally, the authors use an interaction between walling and leaders’ anxious or angry border rhetoric to test H3. An interaction asks whether the estimated relationship between walling and BIO torture differs depending on the level of rhetoric. Their Frontex analysis uses topic modeling of 793 press releases published between 2006 and 2023. The authors group topics related to illegal migration, illegal crossing, smuggling, and trafficking as security concerns, and compare their prominence with human-rights language. These analyses help connect the statistical pattern to the theory, although they rely on different outcomes and sources than the main torture analysis.
 
 5.	If the authors report p-values, standard errors, confidence intervals, or summaries of posterior distributions, explain what population or process you think they are trying to learn about. Are they trying to estimate a parameter describing a larger population? Or are they trying to learn about some counterfactual quantity? Or something else that they don't observe but want to infer? For example, "The authors report 95% confidence intervals. They drew a random sample from registered voters in Ohio, so they appear to be trying to infer to all registered voters in Ohio." If the authors do not report elements of statistical inference, explain why they might have made that choice. (1 page)
-###The authors report standard errors and p-values for their regression estimates and confidence intervals for their event-study estimates. For example, in Table 2, column 1, the estimated wall coefficient is 0.13, with a standard error of 0.05 and 3,828 country-year observations. On the outcome scale used by the authors, this estimate indicates that the start of a wall project is associated with an increase of about 0.13 points in the BIO torture measure in the model’s comparison. The number is not just evidence that two variables move together; it gives the estimated size of the relationship the authors want to explain.
+
+The authors report standard errors and p-values for their regression estimates and confidence intervals for their event-study estimates. For example, in Table 2, column 1, the estimated wall coefficient is 0.13, with a standard error of 0.05 and 3,828 country-year observations. On the outcome scale used by the authors, this estimate indicates that the start of a wall project is associated with an increase of about 0.13 points in the BIO torture measure in the model’s comparison. The number is not just evidence that two variables move together; it gives the estimated size of the relationship the authors want to explain.
+
 I do not think the authors are mainly trying to generalize from a random sample of countries to every country in the world. Their panel includes 152 countries with international land borders over 1995–2020. The authors do not describe a probability sample in which each country had a known chance of selection. Their target is therefore not simply a population average for all countries. Their estimates describe a process across the observed country-years, under the model and assumptions they use. The authors are asking whether the pattern they observe is consistent with their theory that border hardening changes the way officials understand and carry out border enforcement.
+
 The more central target is a counterfactual quantity. For a country that begins a wall project, the authors want to learn how its BIO torture outcome compares with the outcome that country would have experienced in the same period if it had not begun the project. We cannot observe both outcomes for the same country-year. The difference-in-differences and event-study designs try to estimate the missing comparison by using changes in countries that begin wall projects and changes in comparison countries. In this sense, the authors want to infer an average treatment effect for the countries that experience wall construction, rather than only describe a correlation in the observed data.
 The event-study estimates before wall construction help readers assess whether the pre-treatment patterns look consistent with that assumption, although they cannot prove it. The instrumental-variable analysis has a different target and requires its own assumptions, especially that the investment instrument affects BIO torture through wall construction rather than through another pathway. These assumptions determine whether the estimates can be interpreted as effects rather than adjusted associations.
+
 The standard errors clustered by country also imply a particular view of uncertainty. The authors allow observations from the same country to be related across years, rather than treating every country-year as fully independent. The uncertainty calculation relies on a repeated-sampling or model-based approximation in which country-level clusters provide the relevant independent units. If we could observe another set of comparable country-level histories generated under the same process, the estimated relationship could vary. The clustered standard error estimates how much it could vary under that approximation. It does not solve problems such as inaccurate reporting, omitted variables, or a weak comparison group. 
 
 
 6.	Describe the data used in the study. What is the sample size? What is the unit of observation and unit of analysis? What are the key variables (the outcome, the main explanatory variable(s), any potential confounders or mediators or moderators)? Are there any patterns of missingness? Include a table or figure that helps the reader understand the data. (1 page)
-###The unit of analysis is the country-year. The published model in Table 2, column 1 includes 3,828 observations. The main explanatory variable indicates the period after a wall project begins. The article’s main panel contains 152 countries with international land borders and covers 1995 through 2020. The unit of observation is a country in a particular year, and the analysis also uses that country-year as its unit of analysis. The main outcome, BIO torture intensity, comes from Amnesty International annual human-rights reports coded under the ITT framework. The scale runs from zero to five. The key explanatory variable records the start of a border-wall project. The authors also use measures of general torture and human-rights conditions, political institutions, leader ideology, conflict, population, economic conditions, migration, and refugee flows in different specifications. 
-```{r}
-install.packages("gt", dependencies = TRUE)
-library(gt)
-library(tibble)
 
-data_table <- tribble(
+
+The unit of analysis is the country-year. The published model in Table 2, column 1 includes 3,828 observations. The main explanatory variable indicates the period after a wall project begins. The article’s main panel contains 152 countries with international land borders and covers 1995 through 2020. The unit of observation is a country in a particular year, and the analysis also uses that country-year as its unit of analysis. The main outcome, BIO torture intensity, comes from Amnesty International annual human-rights reports coded under the ITT framework. The scale runs from zero to five. The key explanatory variable records the start of a border-wall project. The authors also use measures of general torture and human-rights conditions, political institutions, leader ideology, conflict, population, economic conditions, migration, and refugee flows in different specifications. 
+
+Some variables serve different theoretical roles. The wall measure is the main explanatory variable. General torture measures help assess whether BIO torture is distinct from broader state repression. Democracy, leader ideology, conflict, population, and economic conditions are possible confounders because they may be related to both wall construction and state behavior. Political rhetoric is used as a moderator in the H3 analysis: the authors ask whether the wall relationship is stronger when leaders use more anxious or angry border-related language. Frontex topic proportions provide a separate measure of organizational attention to security and human rights, which speaks to the proposed mechanism rather than directly measuring torture.
+
+
+
+```{r}
+
+
+data_table <- tibble::tribble(
   ~Component, ~Description, ~`Role in the study`,
   "Sample", "152 countries with international land borders, 1995–2020", "Main panel",
   "Main model sample", "3,828 country-year observations", "Table 2, Column 1",
@@ -72,46 +159,108 @@ data_table <- tribble(
 )
 
 table1 <- data_table |>
-  gt() |>
-  tab_header(
-    title = md("**Table 1. Data Structure and Key Variables**"),
+  gt::gt() |>
+  gt::tab_header(
+    title = gt::md("**Table 1. Data Structure and Key Variables**"),
     subtitle = "Pauselli and Simmons (2026), *From Barriers to Abuse: Border Hardening and Torture*"
   ) |>
-  cols_width(
-    Component ~ px(230),
-    Description ~ px(400),
-    `Role in the study` ~ px(230)
+  gt::cols_width(
+    Component ~ gt::px(230),
+    Description ~ gt::px(400),
+    `Role in the study` ~ gt::px(230)
   ) |>
-  tab_options(
-    table.font.size = px(13),
-    heading.title.font.size = px(17),
-    heading.subtitle.font.size = px(12),
-    data_row.padding = px(7),
-    table.width = pct(100)
+  gt::tab_options(
+    table.font.size = gt::px(13),
+    heading.title.font.size = gt::px(17),
+    heading.subtitle.font.size = gt::px(12),
+    data_row.padding = gt::px(7),
+    table.width = gt::pct(100)
   ) |>
-  opt_row_striping()
+  gt::opt_row_striping()
 
-# Print the formatted table in the RStudio Viewer.
+# Display the table
 table1
 ```
 
-Some variables serve different theoretical roles. The wall measure is the main explanatory variable. General torture measures help assess whether BIO torture is distinct from broader state repression. Democracy, leader ideology, conflict, population, and economic conditions are possible confounders because they may be related to both wall construction and state behavior. Political rhetoric is used as a moderator in the H3 analysis: the authors ask whether the wall relationship is stronger when leaders use more anxious or angry border-related language. Frontex topic proportions provide a separate measure of organizational attention to security and human rights, which speaks to the proposed mechanism rather than directly measuring torture.
 
 Missing information matters because the number of observations changes across specifications and because the authors impute some missing values. Imputation can preserve observations, but it adds assumptions about how the missing values relate to observed information. A reader should know which variables were imputed, how much information was missing, and whether the results change under other reasonable approaches. In my own analysis, the four previously estimated models have 3,828, 3,744, 3,477, and 3,477 observations. These differences show that adding variables changes the set of country-years used. A clean comparison of model coefficients should therefore consider whether the sample changes at the same time as the specification.
 
-7.	Report the results of your own replication of that number or numbers. Did you successfully reproduce the authors' main result? Show your replicated results alongside the original. (1 page)
-###My main result in this replication project is the relationship between the beginning of a border-wall project and reported torture by border and immigration officials (BIOs). The published benchmark for Table 2, column 1 is a wall coefficient of approximately **0.13**, with a standard error of approximately **0.05**, based on **3,828 country-year observations**.
 
-I distinguish the published benchmark from the four additional models in my own reanalysis. The published-target model below uses the original `amelia_fit` outcome scale with country and year fixed effects and standard errors clustered by country. The four reanalysis models use `log(amelia_fit + 1)` and add controls in stages. Because the outcome transformation and covariates differ, the four reanalysis coefficients should not automatically be described as an exact reproduction of the published coefficient.
+
+```{r missingness-table, message=FALSE, warning=FALSE}
+# Variables used in the replication models
+model_variables <- c(
+  "ccode",
+  "year",
+  "amelia_fit",
+  "wall_const",
+  "structure_tot",
+  "torture_vdem",
+  "wall_reporting",
+  "population",
+  "ideology",
+  "liberal_democracy",
+  "civil_war",
+  "fatalities"
+)
+
+# Check that all variables are available
+missing_variables <- setdiff(model_variables, names(df))
+
+if (length(missing_variables) > 0) {
+  stop(
+    "These variables are missing from the dataset: ",
+    paste(missing_variables, collapse = ", ")
+  )
+}
+
+# Calculate missing and available observations
+missingness_table <- tibble(
+  Variable = model_variables,
+  Missing_N = sapply(df[model_variables], function(x) sum(is.na(x))),
+  Available_N = sapply(df[model_variables], function(x) sum(!is.na(x))),
+  Missing_Percent = sapply(
+    df[model_variables],
+    function(x) mean(is.na(x)) * 100
+  )
+) %>%
+  arrange(desc(Missing_Percent))
+
+# Display the table
+knitr::kable(
+  missingness_table,
+  digits = 1,
+  col.names = c(
+    "Variable",
+    "Missing observations",
+    "Available observations",
+    "Missing (%)"
+  ),
+  caption = "Table 2. Missingness in Variables Used in the Replication Models"
+)
+
+# Save the table
+readr::write_csv(
+  missingness_table,
+  "output_final_project/missingness_table.csv"
+)
+```
+
+
+
+Some variables serve different theoretical roles. The wall measure is the main explanatory variable. General torture measures help assess whether BIO torture is distinct from broader state repression. Democracy, leader ideology, conflict, population, and economic conditions are possible confounders because they may be related to both wall construction and state behavior. Political rhetoric is used as a moderator in the H3 analysis: the authors ask whether the wall relationship is stronger when leaders use more anxious or angry border-related language. Frontex topic proportions provide a separate measure of organizational attention to security and human rights, which speaks to the proposed mechanism rather than directly measuring torture.
+
+7.	Report the results of your own replication of that number or numbers. Did you successfully reproduce the authors' main result? Show your replicated results alongside the original. (1 page)
+
+My main result in this replication project is the relationship between the beginning of a border-wall project and reported torture by border and immigration officials (BIOs). The published benchmark for Table 2, column 1 is a wall coefficient of approximately **0.13**, with a standard error of approximately **0.05**, based on **3,828 country-year observations**.
+
+I distinguish the published benchmark from the four additional models in my own reanalysis. The published-target model below uses the original `amelia_fit` outcome scale with country and year fixed effects and standard errors clustered by country. The four reanalysis models use `log(amelia_fit + 1)` and add controls in stages. Because the outcome transformation and covariates differ, the four reanalysis coefficients should not automatically be described as an exact reproduction of the published coefficient. The estimated wall coefficients are positive across the four specifications: approximately 0.133 in Model 1, 0.134 in Model 2, 0.142 in Model 3, and 0.139 in Model 4. The estimates are relatively close to one another, and the number of observations declines from 3,828 in Model 1 to 3,477 in Models 3 and 4. Because these models use a transformed outcome and different covariate sets, their coefficients should not be compared directly with the published coefficient as though they were on the same scale.
 
 The code below estimates these models from the supplied country-year data so that the estimates can be checked 
 
 ```{r setup, message=FALSE, warning=FALSE}
-required_packages <- c("tidyverse", "fixest", "modelsummary", "knitr")
-to_install <- required_packages[
-  !vapply(required_packages, requireNamespace, logical(1), quietly = TRUE)
-]
-if (length(to_install) > 0) install.packages(to_install)
+
+if (length(to_install) > 0) library(to_install)
 
 library(tidyverse)
 library(fixest)
@@ -271,9 +420,13 @@ readr::write_csv(missingness,
                  file.path(out_dir, "replication_missingness.csv"))
 ```
 
+The consistency of the positive estimates across the four reanalysis specifications suggests that the positive relationship is not driven entirely by one particular set of included covariates. However, the change in sample size means that the comparison is not a perfect test of how the added covariates affect the estimate. Some of the differences may reflect the country-year observations that are no longer included in the later models.
+
 
 8.	If you did not get the same results, list at least 2 reasons why your results might differ from those of the authors. If you did get the same results, verify that you understand how the analysis works by changing one key analytic choice (e.g., including/excluding a control variable, using a different p-value, confidence interval, standard error calculation) and explaining how and why the results change. (1 page)
-###The four log-outcome estimates are positive and similar in magnitude. To check my understanding of the analysis, I hold the outcome, explanatory variables, fixed effects, and sample constant and change the standard-error calculation. The preferred specification clusters standard errors by country because observations from the same country may be related across years. I compare that result with heteroskedasticity-robust standard errors that do not account for within-country dependence.
+
+
+The four log-outcome estimates are positive and similar in magnitude. To check my understanding of the analysis, I hold the outcome, explanatory variables, fixed effects, and sample constant and change the standard-error calculation. The preferred specification clusters standard errors by country because observations from the same country may be related across years. I compare that result with heteroskedasticity-robust standard errors that do not account for within-country dependence.
 
 Changing the variance estimator does not change the estimated wall coefficient. It can change the standard error and confidence interval, and therefore can change the strength of the statistical evidence. The country-clustered result remains the primary specification because it better reflects the panel structure of the data. The heteroskedasticity-robust result is a sensitivity check, not a replacement for the clustered estimate.
 
@@ -314,14 +467,16 @@ readr::write_csv(se_sensitivity,
 ```
 
 9.	How would you improve on or add to what the author(s) did? Why would your extension be an improvement in substantive or methodological terms? How would it make the analysis stronger? Please describe your plan and reasoning. (1-2 pages)
-###For the extension, I use 30 country-year observations from the U.S. Department of State Country Reports on Human Rights Practices for 2015, 2018, and 2020. There are 15 wall observations and 15 non-wall observations. One observation, the United States in 2020, cannot be assessed because these reports describe human-rights conditions in other countries, not the conduct of the U.S. government. Therefore, the comparisons use 14 wall observations and 15 non-wall observations.
+
+For the extension, I use 30 country-year observations from the U.S. Department of State Country Reports on Human Rights Practices for 2015, 2018, and 2020. There are 15 wall observations and 15 non-wall observations. One observation, the United States in 2020, cannot be assessed because these reports describe human-rights conditions in other countries, not the conduct of the U.S. government. Therefore, the comparisons use 14 wall observations and 15 non-wall observations.
 I examine three outcomes. The first identifies allegations of torture specifically attributed to BIOs. The second includes a wider range of mistreatment, such as beatings, excessive force, degrading treatment, pushbacks involving physical abuse, and verbal abuse or humiliation. The third measure includes physical mistreatment but leaves out verbal abuse. I keep these outcomes separate because not every form of mistreatment should be counted as torture. I use U.S. Department of State Country Reports on Human Rights Practices for selected countries and years. The purpose is not to replace the Amnesty/ITT measure. Instead, I use a different reporting source to explore whether the broad substantive pattern can also be seen in reports written for a different institutional purpose and using a different reporting process.
 This extension is descriptive rather than causal. The selected observations are few, the years are spaced apart, and the State Department reports do not use the same standardized six-point scale as the original ITT data. The reports may also differ in detail across countries and years. The extension can show what was identified under my coding rules in these reports, but it cannot estimate a population-level causal effect of wall construction. A stronger future design would cover more countries and years.
 
 
 10.	Report the results of your extension/exploration/improvement using an appropriate table and/or graph and/or numbers in text. Interpret them in substantive terms. What would the author have learned if they had done what you suggest? (For example you might assess the operating characteristics of their estimators or tests using simulation or DeclareDesign; you might try different approaches to description, visualization, or adjustment; you might check sensitivity to model specification or statistical inference assumptions.) (2-5 pages)
 
-###The narrow BIO-specific torture measure identifies no qualifying cases in either group: 0 of 14 assessable wall observations and 0 of 15 assessable non-wall observations. The broader mistreatment measure identifies 2 of 14 wall observations (14.3%) and 2 of 15 non-wall observations (13.3%). The physical-mistreatment measure identifies 2 of 14 wall observations (14.3%) and 1 of 15 non-wall observations (6.7%).
+
+The narrow BIO-specific torture measure identifies no qualifying cases in either group: 0 of 14 assessable wall observations and 0 of 15 assessable non-wall observations. The broader mistreatment measure identifies 2 of 14 wall observations (14.3%) and 2 of 15 non-wall observations (13.3%). The physical-mistreatment measure identifies 2 of 14 wall observations (14.3%) and 1 of 15 non-wall observations (6.7%).
 
 These descriptive comparisons do not show a meaningful difference in the broader mistreatment rate between the two groups. The physical-mistreatment rate is higher among wall observations in this small sample, but the number of cases is very small. These patterns cannot establish that wall construction causes mistreatment. They show instead that the substantive conclusion depends on the outcome definition and the reporting source. A zero means that the review did not identify a qualifying case under the stated coding rule; it does not prove that abuse did not occur.
 
@@ -398,7 +553,8 @@ The broader mistreatment cases identified in the supplied coding are India (2015
 
 
 11.	Summarize what you learned from this replication and extension. What are the key takeaways about the original paper's findings? What did you learn about the research design and statistical methods used? What would you do differently if you were conducting this study today? (1 page)
-###The original article argues that border walls can send a strong message about the government’s security priorities and may affect how border officials do their jobs. My four-model results show a positive relationship between walls and reported BIO torture. However, those models are not exactly the same as the published model. Keeping the two analyses separate is necessary to be clear about what I have and have not reproduced.
+
+The original article argues that border walls can send a strong message about the government’s security priorities and may affect how border officials do their jobs. My four-model results show a positive relationship between walls and reported BIO torture. However, those models are not exactly the same as the published model. Keeping the two analyses separate is necessary to be clear about what I have and have not reproduced.
 The extension also shows that results can depend on which reports we use and how we define abuse. In the selected State Department reports, I did not find cases that met the narrow definition of BIO-specific torture, but I did find a small number of broader mistreatment cases. This does not disprove the original study. Instead, it shows why researchers need clear definitions and more than one source of information. Future research could use more years and countries, have more than one person code the reports, record the page number for every case, and examine political messages about migration and border security before and after wall construction
 The main lesson from the replication is that a research result has to be understood through the comparison that produced it. The published coefficient is not just a number. It comes from a particular outcome measure, a country-year panel, a walling variable, fixed effects, and a clustered uncertainty calculation. My earlier estimates are close to the published coefficient, but they use a transformed outcome and, in one model, an additional covariate. I therefore describe them as a similar preliminary pattern rather than an exact reproduction.
 The extension taught me that measurement choices can change the story. The narrow torture measure, broader mistreatment measure, and physical-mistreatment measure do not produce the same descriptive comparison. I would improve the extension by expanding the sample, and documenting each coding decision with report excerpts.
@@ -408,6 +564,13 @@ The extension taught me that measurement choices can change the story. The narro
 
 12.	Include a code appendix and a link to the github repository for this paper.
 
+## Replication Materials
+
+The R Markdown code, data, and replication materials for this project are available in the following GitHub repository:
+
+[GitHub Repository – Faruque Quantitative Final 2026](https://github.com/jubaidafaruque/Faruque_Quant-Final-2026)
+
+
 ```{r session-info}
 writeLines(
   capture.output(sessionInfo()),
@@ -416,58 +579,36 @@ writeLines(
 cat("Output files saved in:", normalizePath(out_dir), "\n")
 sessionInfo()
 ```
-
+###Though I have added the cleaned up codes in each answer, I am adding here an appendix of codes that I ran for the replication and extension. 
 
 ####Replication code
-```{r}
-###### PACKAGE AND DATA LOADING#####
 
 
-install.packages(c(
-  "tidyverse",
-  "fixest",
-  "modelsummary",
-  "did",
-  "haven",
-  "readxl",
-  "stm",
-  "broom",
-  "stringr",
-  "rvest",
-  "pdftools",
-  "janitor"
-))
-if (!requireNamespace("pacman", quietly = TRUE)) install.packages("pacman")
-pacman::p_load(tidyverse, fixest, did, countrycode)
+```{r packages, message=FALSE, warning=FALSE}
+
+
 set.seed(2026)
-out_dir <- "output_ext"; dir.create(out_dir, showWarnings = FALSE)
 
-pacman::p_load(dplyr,ggplot2,ggcorrplot,fixest,modelsummary,sensemakr,AER,ivDiag,did,
-               stargazer,tidyr,scales)
-
-install.packages("remotes")
-install.packages("remotes")
-remotes::install_github("jpmam1/sensemakr")
+out_dir <- "output_ext"
+dir.create(out_dir, showWarnings = FALSE)
 ```
 
-####Main Analysis####
+#### Main Analysis
 
-```{r}
-##bringing in the files
+```{r main-analysis}
 
-setwd("C:/Users/auhan/OneDrive - University of Illinois - Urbana/Documents/GitHub/Datasets/dataverse_files")
-df <- readRDS("master_df.rds")
-wall_year <- readRDS("walls_year.rds")
+# FIGURE 1
+png("Figure 1.png", 4000, 3500, res = 500)
 
-
-#FIGURE 1
-
-png("Figure 1.png",4000,3500,res=500)
 ggplot(df, aes(year, torture_vdem)) +
-  geom_smooth(method = "loess", colour="violet", size=1) + ylab("Freedom from Torture Index\n(V-Dem, inversed)") +
-  xlab("Year") + theme_bw() +
+  geom_smooth(method = "loess", colour = "violet", size = 1) +
+  ylab("Freedom from Torture Index\n(V-Dem, inversed)") +
+  xlab("Year") +
+  theme_bw() +
   labs(caption = "Higher values in the Freedom of Torture Index represent\nmore practices of torture by state officials.")
+
 dev.off()
+```
 
 
 # FIGURE 2
@@ -534,6 +675,7 @@ dev.off()
 
 
 # COEFFICIENT MAP DEFINITIONS
+
 
 cm_h1 <- c(
   "torture_vdem"       = "Torture (V-Dem)",
@@ -1051,8 +1193,8 @@ mw.attgt <- att_gt(
   clustervars = "ccode"
 )
 
-install.packages("did", type = "binary")
-install.packages("caret", type = "binary", dependencies = TRUE)
+library("did", type = "binary")
+library("caret", type = "binary", dependencies = TRUE)
 library(did)
 agg.es <- aggte(mw.attgt, type = "dynamic", na.rm = TRUE, alp = 0.95,
                 min_e = -7, max_e = 7, clustervars = "ccode")
@@ -1078,7 +1220,7 @@ dev.off()
 pkgs <- c("tidyverse", "fixest", "did", "haven", "readxl", "modelsummary",
           "sensemakr", "stm", "broom", "scales")
 new <- setdiff(pkgs, rownames(installed.packages()))
-if (length(new)) install.packages(new)
+if (length(new)) library(new)
 invisible(lapply(pkgs, library, character.only = TRUE))
 set.seed(2026)
 
@@ -1089,11 +1231,7 @@ dir.create(out_dir, showWarnings = FALSE)
 ```
 
 ```{r}
-# PACKAGE AND DATA LOADING
-pacman::p_load(stm, fixest, modelsummary, ggplot2)
 
-df <- readRDS('stm_master_df.rds')
-kResult <- readRDS('stm_kResult.rds')
 
 ### Structural Topic Model ###
 set.seed(25876)
@@ -1362,41 +1500,14 @@ modelsummary(
 )
 
 
-```
+
 
 ######extension code
 
-
- ##Packages
- 
-```{r}
-library(tidyverse)
-library(fixest)
-library(modelsummary)
-library(broom)
-library(stringr)
-library(rvest)
-library(pdftools)
-
-setwd("C:/Users/auhan/OneDrive - University of Illinois - Urbana/Documents/GitHub/Datasets/dataverse_files")
-df <- readRDS("master_df.rds")
-
-# Inspect the dataset
-names(df)
-glimpse(df)
-summary(df$BIOs)
-summary(df$wall_const)
-```
  ###extension
  
 ```{r}
-library(tidyverse)
-library(readr)
 
-library(tidyverse)
-library(countrycode)
-
-master_df <- readRDS("master_df.rds")
 
 # Selected report years and corresponding wall reference years
 year_map <- tribble(
@@ -1775,7 +1886,14 @@ extension_merged %>%
     mistreatment_rate = mean(bio_mistreatment, na.rm = TRUE),
     .groups = "drop"
   )
-
+# Create the physical-mistreatment outcome
+extension_merged <- extension_merged %>%
+  mutate(
+    bio_physical_mistreatment = case_when(
+      country == "Bulgaria" & report_year == 2020 ~ 0L,
+      TRUE ~ bio_mistreatment
+    )
+  )
 extension_merged %>%
   group_by(wall_lag) %>%
   summarise(
